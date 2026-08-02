@@ -1,0 +1,1702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nareshbhai V Bhelwala — Staff Attendance & Payroll</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1b2430;
+  --ink-soft:#4a5568;
+  --paper:#f6f3ec;
+  --surface:#ffffff;
+  --line:#e3ddcd;
+  --line-soft:#ece7d9;
+  --brass:#a9752f;
+  --brass-deep:#845a20;
+  --brass-light:#f3e6cf;
+  --green:#3f6b4a;
+  --green-light:#e6efe8;
+  --red:#a13f2b;
+  --red-light:#f7e6e1;
+  --blue:#33547a;
+  --blue-light:#e6ecf3;
+  --shadow: 0 1px 2px rgba(27,36,48,.04), 0 6px 20px rgba(27,36,48,.06);
+  --radius: 10px;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{background:var(--paper);color:var(--ink);font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh;}
+h1,h2,h3,.serif{font-family:'Fraunces',serif;}
+.mono{font-family:'IBM Plex Mono',monospace;}
+a{color:inherit;}
+button{font-family:inherit;cursor:pointer;}
+::selection{background:var(--brass-light);}
+
+#app{min-height:100vh;display:flex;flex-direction:column;}
+.topbar{background:var(--ink);color:#f2ede1;padding:0 24px;display:flex;align-items:center;gap:24px;height:68px;position:sticky;top:0;z-index:50;border-bottom:3px solid var(--brass);}
+.brand{display:flex;align-items:center;gap:12px;flex-shrink:0;}
+.brand-logo{height:38px;width:auto;border-radius:4px;background:#fff;object-fit:contain;}
+.brand-logo-placeholder{height:38px;width:56px;border-radius:4px;background:linear-gradient(135deg,var(--brass),var(--brass-deep));display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-weight:700;color:#fff;font-size:18px;flex-shrink:0;}
+.brand-text{line-height:1.15;}
+.brand-text .name{font-family:'Fraunces',serif;font-weight:600;font-size:16.5px;letter-spacing:.2px;}
+.brand-text .tag{font-size:10.5px;color:#c9bfa2;text-transform:uppercase;letter-spacing:1.2px;}
+
+.nav-tabs{display:flex;gap:2px;margin-left:12px;}
+.nav-tab{padding:9px 16px;border-radius:7px;font-size:14px;font-weight:600;color:#cfc8b6;background:transparent;border:none;transition:.15s;}
+.nav-tab:hover{background:rgba(255,255,255,.06);color:#fff;}
+.nav-tab.active{background:var(--brass);color:#241a0d;}
+
+.search-wrap{margin-left:auto;position:relative;width:280px;}
+.search-input{width:100%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#fff;padding:9px 14px 9px 34px;border-radius:8px;font-size:13.5px;}
+.search-input::placeholder{color:#a89f8c;}
+.search-icon{position:absolute;left:11px;top:50%;transform:translateY(-50%);opacity:.6;font-size:14px;}
+.search-results{position:absolute;top:44px;left:0;width:100%;background:var(--surface);border-radius:8px;box-shadow:var(--shadow);border:1px solid var(--line);max-height:320px;overflow-y:auto;z-index:60;}
+.search-result-item{padding:10px 14px;font-size:13.5px;color:var(--ink);border-bottom:1px solid var(--line-soft);}
+.search-result-item:last-child{border-bottom:none;}
+.search-result-item:hover{background:var(--brass-light);}
+.search-result-item .sub{font-size:11.5px;color:var(--ink-soft);}
+
+.btn-logo-upload{background:transparent;border:1px dashed rgba(255,255,255,.3);color:#cfc8b6;font-size:11px;padding:5px 9px;border-radius:6px;}
+.btn-logo-upload:hover{border-color:var(--brass);color:#fff;}
+
+.main{flex:1;padding:28px 32px 60px;max-width:1360px;width:100%;margin:0 auto;}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);}
+.card-pad{padding:22px 24px;}
+.section-title{font-family:'Fraunces',serif;font-size:20px;font-weight:600;margin:0 0 4px;}
+.section-sub{font-size:13px;color:var(--ink-soft);margin:0 0 18px;}
+.eyebrow{font-size:10.5px;text-transform:uppercase;letter-spacing:1.4px;color:var(--brass-deep);font-weight:700;margin-bottom:6px;}
+
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:7px;font-size:13.5px;font-weight:600;border:1px solid transparent;transition:.15s;}
+.btn-primary{background:var(--ink);color:#f6f3ec;}
+.btn-primary:hover{background:#0f151d;}
+.btn-brass{background:var(--brass);color:#241a0d;}
+.btn-brass:hover{background:var(--brass-deep);color:#fff;}
+.btn-outline{background:transparent;border-color:var(--line);color:var(--ink);}
+.btn-outline:hover{border-color:var(--brass);color:var(--brass-deep);}
+.btn-danger-outline{background:transparent;border-color:var(--red);color:var(--red);}
+.btn-danger-outline:hover{background:var(--red-light);}
+.btn-sm{padding:5px 11px;font-size:12px;border-radius:6px;}
+.btn:disabled{opacity:.45;cursor:not-allowed;}
+
+label.field-label{display:block;font-size:11.5px;font-weight:700;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.6px;margin-bottom:5px;}
+input[type=text],input[type=number],input[type=date],input[type=tel],select,textarea{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:7px;font-size:13.5px;font-family:inherit;background:#fffefb;color:var(--ink);}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--brass-light);border-color:var(--brass);}
+.field{margin-bottom:14px;}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;}
+fieldset.group{border:1px solid var(--line-soft);border-radius:9px;padding:16px 16px 4px;margin-bottom:18px;}
+fieldset.group legend{padding:0 8px;font-family:'Fraunces',serif;font-size:14.5px;font-weight:600;color:var(--brass-deep);}
+
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:26px;}
+.stat-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow);position:relative;overflow:hidden;}
+.stat-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--brass);}
+.stat-label{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--ink-soft);font-weight:700;margin-bottom:8px;}
+.stat-value{font-family:'Fraunces',serif;font-size:28px;font-weight:600;}
+.stat-value.mono{font-family:'IBM Plex Mono',monospace;}
+.stat-sub{font-size:11.5px;color:var(--ink-soft);margin-top:4px;}
+
+.staff-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;}
+.staff-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);cursor:pointer;transition:.15s;}
+.staff-card:hover{border-color:var(--brass);transform:translateY(-2px);}
+.staff-card-top{display:flex;gap:12px;align-items:center;}
+.staff-photo{width:52px;height:52px;border-radius:50%;object-fit:cover;background:var(--brass-light);border:2px solid var(--line);}
+.staff-photo-placeholder{width:52px;height:52px;border-radius:50%;background:var(--brass-light);color:var(--brass-deep);display:flex;align-items:center;justify-content:center;font-weight:700;font-family:'Fraunces',serif;font-size:18px;border:2px solid var(--line);}
+.staff-name{font-family:'Fraunces',serif;font-weight:600;font-size:15.5px;}
+.staff-meta{font-size:11.5px;color:var(--ink-soft);}
+.tag-pill{display:inline-block;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:20px;background:var(--blue-light);color:var(--blue);margin-top:8px;}
+
+.cal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px;}
+.cal-nav{display:flex;align-items:center;gap:10px;}
+.cal-month-label{font-family:'Fraunces',serif;font-size:19px;font-weight:600;min-width:170px;text-align:center;}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;}
+.cal-dow{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--ink-soft);text-align:center;padding-bottom:4px;}
+.cal-day{min-height:82px;border-radius:8px;border:1px solid var(--line);background:#fffefb;padding:7px 8px;font-size:12px;position:relative;cursor:pointer;transition:.12s;}
+.cal-day:hover{border-color:var(--brass);box-shadow:0 0 0 2px var(--brass-light);}
+.cal-day.empty{background:transparent;border:none;cursor:default;}
+.cal-day.pre-join{background:repeating-linear-gradient(45deg,#f1efe8,#f1efe8 6px,#eae7dd 6px,#eae7dd 12px);color:#b7b0a0;cursor:not-allowed;}
+.cal-day .d-num{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:13px;}
+.cal-day .d-status{margin-top:5px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;padding:1.5px 6px;border-radius:4px;display:inline-block;}
+.cal-day .d-note{margin-top:4px;font-size:10px;color:var(--ink-soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.cal-day .d-adv{position:absolute;top:6px;right:7px;font-size:9px;font-weight:700;color:var(--brass-deep);}
+.status-present{background:var(--green-light);color:var(--green);}
+.status-absent{background:var(--red-light);color:var(--red);}
+.status-halfday{background:var(--brass-light);color:var(--brass-deep);}
+.status-paidleave{background:var(--blue-light);color:var(--blue);}
+.status-unpaidleave{background:#f1e3e3;color:#7a2f22;}
+.cal-legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:14px;font-size:11.5px;color:var(--ink-soft);}
+.cal-legend .sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:middle;}
+
+.subtabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:20px;flex-wrap:wrap;}
+.subtab{padding:10px 16px;font-size:13.5px;font-weight:600;color:var(--ink-soft);border-bottom:2.5px solid transparent;background:none;border-top:none;border-left:none;border-right:none;}
+.subtab.active{color:var(--brass-deep);border-color:var(--brass);}
+
+table.data-table{width:100%;border-collapse:collapse;font-size:13px;}
+table.data-table th{text-align:left;font-size:10.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--ink-soft);padding:8px 10px;border-bottom:2px solid var(--line);}
+table.data-table td{padding:9px 10px;border-bottom:1px solid var(--line-soft);}
+table.data-table tr:last-child td{border-bottom:none;}
+.num{font-family:'IBM Plex Mono',monospace;text-align:right;}
+.txt-danger{color:var(--red);}
+.txt-green{color:var(--green);}
+.txt-brass{color:var(--brass-deep);}
+
+.modal-backdrop{position:fixed;inset:0;background:rgba(20,16,8,.45);display:flex;align-items:center;justify-content:center;z-index:100;padding:20px;}
+.modal{background:var(--surface);border-radius:12px;max-width:480px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.25);max-height:90vh;overflow-y:auto;}
+.modal-header{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;}
+.modal-header h3{margin:0;font-size:17px;}
+.modal-body{padding:20px 22px;}
+.modal-footer{padding:14px 22px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:10px;}
+.modal-close{background:none;border:none;font-size:20px;color:var(--ink-soft);line-height:1;}
+.status-choice{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;}
+.status-choice button{padding:9px;border-radius:7px;border:1.5px solid var(--line);font-size:12.5px;font-weight:600;background:#fff;}
+.status-choice button.sel{border-color:var(--brass);background:var(--brass-light);}
+
+.empty-state{text-align:center;padding:50px 20px;color:var(--ink-soft);}
+.empty-state h3{font-family:'Fraunces',serif;color:var(--ink);margin-bottom:6px;}
+
+.photo-upload-box{width:100px;height:100px;border-radius:10px;border:2px dashed var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden;background:var(--paper);cursor:pointer;flex-shrink:0;}
+.photo-upload-box img{width:100%;height:100%;object-fit:cover;}
+.photo-upload-box span{font-size:10.5px;color:var(--ink-soft);text-align:center;padding:6px;}
+
+.toast{position:fixed;bottom:24px;right:24px;background:var(--ink);color:#f6f3ec;padding:12px 18px;border-radius:8px;font-size:13px;box-shadow:var(--shadow);z-index:200;border-left:4px solid var(--brass);}
+
+.report-sheet{background:#fff;width:794px;margin:0 auto;padding:36px 40px;box-shadow:var(--shadow);border:1px solid var(--line);}
+.report-brand-header{display:flex;align-items:center;gap:14px;border-bottom:3px solid var(--ink);padding-bottom:14px;margin-bottom:18px;}
+.report-brand-header img{height:50px;}
+.report-brand-header .rb-logo-fallback{height:50px;width:72px;background:linear-gradient(135deg,var(--brass),var(--brass-deep));border-radius:5px;color:#fff;font-family:'Fraunces',serif;font-weight:700;font-size:22px;display:flex;align-items:center;justify-content:center;}
+.report-brand-header .rb-name{font-family:'Fraunces',serif;font-size:20px;font-weight:700;}
+.report-brand-header .rb-tag{font-size:11px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:1.4px;}
+.report-title{text-align:center;margin-bottom:18px;}
+.report-title h2{font-size:17px;margin:0;}
+.report-title .sub{font-size:12px;color:var(--ink-soft);}
+.report-grid-info{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;font-size:12px;margin-bottom:16px;padding:12px 14px;background:var(--paper);border-radius:6px;}
+.report-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0;}
+.report-summary .box{border:1px solid var(--line);border-radius:6px;padding:9px;text-align:center;}
+.report-summary .box .l{font-size:9.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--ink-soft);}
+.report-summary .box .v{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:14px;}
+.report-cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;font-size:9px;margin-bottom:16px;}
+.report-cal-grid .rc-day{border:1px solid var(--line);border-radius:3px;padding:3px 4px;min-height:34px;}
+.report-cal-grid .rc-dow{font-weight:700;text-align:center;padding-bottom:2px;color:var(--ink-soft);}
+.report-footer{margin-top:24px;display:flex;justify-content:space-between;font-size:11px;color:var(--ink-soft);border-top:1px solid var(--line);padding-top:10px;}
+.annual-table{width:100%;border-collapse:collapse;font-size:11px;}
+.annual-table th,.annual-table td{border:1px solid var(--line);padding:5px 6px;text-align:right;}
+.annual-table th{background:var(--paper);}
+.annual-table td:first-child,.annual-table th:first-child{text-align:left;}
+
+@media print{
+  body *{visibility:hidden;}
+  .report-sheet, .report-sheet *{visibility:visible;}
+  .report-sheet{position:absolute;left:0;top:0;box-shadow:none;border:none;width:100%;margin:0;padding:14mm 12mm;}
+  @page{size:A4;margin:0;}
+}
+.hidden{display:none !important;}
+::-webkit-scrollbar{width:9px;height:9px;}
+::-webkit-scrollbar-thumb{background:#d8d0ba;border-radius:6px;}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="topbar">
+    <div class="brand">
+      <img id="brandLogoImg" class="brand-logo hidden" alt="logo">
+      <div id="brandLogoPlaceholder" class="brand-logo-placeholder">NB</div>
+      <div class="brand-text">
+        <div class="name">Nareshbhai V Bhelwala</div>
+        <div class="tag">Staff Attendance &amp; Payroll</div>
+      </div>
+    </div>
+    <div class="nav-tabs" id="navTabs"></div>
+    <div class="search-wrap">
+      <span class="search-icon">⌕</span>
+      <input type="text" id="globalSearch" class="search-input" placeholder="Search staff by name…" autocomplete="off">
+      <div id="searchResults" class="search-results hidden"></div>
+    </div>
+    <input type="file" id="logoFileInput" accept="image/*" class="hidden">
+    <button class="btn-logo-upload" id="logoUploadBtn">Upload logo</button>
+    <button class="btn-logo-upload" id="exportBackupBtn" title="Download all data as a JSON backup file">Export data</button>
+    <input type="file" id="importFileInput" accept="application/json" class="hidden">
+    <button class="btn-logo-upload" id="importBackupBtn" title="Restore data from a JSON backup file">Import data</button>
+  </div>
+  <div class="main" id="mainContent"></div>
+</div>
+<div id="modalRoot"></div>
+<div id="toastRoot"></div>
+<script>
+/* =====================================================================
+   NARESHBHAI V BHELWALA — STAFF ATTENDANCE & PAYROLL SYSTEM
+   Vanilla JS SPA. Persists via window.storage (per-artifact key/value DB).
+   ===================================================================== */
+
+/* ---------- Storage helpers (wrap window.storage, personal/private scope) ---------- */
+const LS_PREFIX = 'nvb_payroll::';
+let DB_MODE = 'unknown'; // 'artifact' | 'local' | 'memory'
+const MEMORY_STORE = {};
+
+function lsAvailable(){
+  try{
+    const t = '__nvb_test__';
+    window.localStorage.setItem(t,'1');
+    window.localStorage.removeItem(t);
+    return true;
+  }catch(e){ return false; }
+}
+
+async function detectStorageMode(){
+  // 1) Try the artifact key/value storage API (only exists inside Claude.ai's artifact frame)
+  if(typeof window.storage !== 'undefined' && window.storage && typeof window.storage.set === 'function'){
+    try{
+      await window.storage.set('__nvb_probe__', JSON.stringify({ok:true}), false);
+      const r = await window.storage.get('__nvb_probe__', false);
+      if(r && r.value){ DB_MODE='artifact'; return; }
+    }catch(e){ /* fall through */ }
+  }
+  // 2) Fall back to the browser's own localStorage (works when this file is opened
+  //    directly, hosted on a server, or the artifact API isn't present)
+  if(lsAvailable()){ DB_MODE='local'; return; }
+  // 3) Last resort: in-memory only (data will NOT survive a page refresh)
+  DB_MODE='memory';
+}
+
+const DB = {
+  async get(key){
+    if(DB_MODE==='artifact'){
+      try{ const r = await window.storage.get(key,false); return r ? JSON.parse(r.value) : null; }
+      catch(e){ return null; }
+    }
+    if(DB_MODE==='local'){
+      try{ const raw = window.localStorage.getItem(LS_PREFIX+key); return raw? JSON.parse(raw) : null; }
+      catch(e){ return null; }
+    }
+    return Object.prototype.hasOwnProperty.call(MEMORY_STORE,key) ? MEMORY_STORE[key] : null;
+  },
+  async set(key,value){
+    if(DB_MODE==='artifact'){
+      try{ await window.storage.set(key, JSON.stringify(value), false); return true; }
+      catch(e){ console.error('artifact storage set failed',key,e); return false; }
+    }
+    if(DB_MODE==='local'){
+      try{ window.localStorage.setItem(LS_PREFIX+key, JSON.stringify(value)); return true; }
+      catch(e){ console.error('localStorage set failed',key,e); return false; }
+    }
+    MEMORY_STORE[key]=value; return true;
+  },
+  async del(key){
+    if(DB_MODE==='artifact'){
+      try{ await window.storage.delete(key,false); return true; }catch(e){ return false; }
+    }
+    if(DB_MODE==='local'){
+      try{ window.localStorage.removeItem(LS_PREFIX+key); return true; }catch(e){ return false; }
+    }
+    delete MEMORY_STORE[key]; return true;
+  },
+  async list(prefix){
+    if(DB_MODE==='artifact'){
+      try{ const r = await window.storage.list(prefix,false); return r? r.keys : []; }
+      catch(e){ return []; }
+    }
+    if(DB_MODE==='local'){
+      const keys=[];
+      for(let i=0;i<window.localStorage.length;i++){
+        const k = window.localStorage.key(i);
+        if(k && k.startsWith(LS_PREFIX)){
+          const bare = k.slice(LS_PREFIX.length);
+          if(!prefix || bare.startsWith(prefix)) keys.push(bare);
+        }
+      }
+      return keys;
+    }
+    return Object.keys(MEMORY_STORE).filter(k=> !prefix || k.startsWith(prefix));
+  }
+};
+
+/* ---------- Global app state (in-memory cache, source of truth for render) ---------- */
+const STATE = {
+  view: 'dashboard',            // dashboard | staff-list | staff-form | staff-detail
+  staffList: [],                 // array of staff objects (full, incl. photos)
+  selectedStaffId: null,
+  staffDetailTab: 'calendar',    // calendar | profile | salary | reports
+  calYear: new Date().getFullYear(),
+  calMonth: new Date().getMonth(), // 0-indexed
+  attendanceCache: {},           // key `${staffId}:${yyyy-mm}` -> {date: {status,note}}
+  advancesCache: {},             // key staffId -> [ {id,date,amount,note} ]
+  bpCache: {},                   // key `${staffId}:${yyyy-mm}` -> {bonusCount,bonusAmount,bonusNote,penaltyCount,penaltyAmount,penaltyNote}
+  editingStaffId: null,          // when in staff-form for edit
+  brandLogo: null,
+  loading: true,
+  reportMode: null,              // null | {type:'monthly'|'annual', staffId, year, month}
+};
+
+const MONTH_NAMES = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const DOW = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+
+function uid(prefix){ return prefix+'_'+Date.now().toString(36)+Math.random().toString(36).slice(2,8); }
+function fmtDate(d){ // Date -> yyyy-mm-dd
+  const y=d.getFullYear(), m=String(d.getMonth()+1).padStart(2,'0'), day=String(d.getDate()).padStart(2,'0');
+  return `${y}-${m}-${day}`;
+}
+function parseDate(s){ // yyyy-mm-dd -> Date (local, midnight)
+  if(!s) return null;
+  const [y,m,d]=s.split('-').map(Number);
+  return new Date(y,m-1,d);
+}
+function daysInMonth(year,month){ return new Date(year,month+1,0).getDate(); }
+function fmtMoney(n){
+  n = Number(n)||0;
+  return '₹'+n.toLocaleString('en-IN',{maximumFractionDigits:2, minimumFractionDigits: (n%1!==0)?2:0});
+}
+function fmtDisplayDate(s){
+  if(!s) return '—';
+  const d=parseDate(s);
+  return d.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
+}
+function monthKey(year,month){ return `${year}-${String(month+1).padStart(2,'0')}`; }
+function calcAge(dobStr){
+  if(!dobStr) return '—';
+  const dob=parseDate(dobStr); const now=new Date();
+  let age=now.getFullYear()-dob.getFullYear();
+  const m=now.getMonth()-dob.getMonth();
+  if(m<0 || (m===0 && now.getDate()<dob.getDate())) age--;
+  return age;
+}
+function showToast(msg){
+  const root=document.getElementById('toastRoot');
+  const el=document.createElement('div');
+  el.className='toast';
+  el.textContent=msg;
+  root.appendChild(el);
+  setTimeout(()=>{ el.style.opacity='0'; el.style.transition='opacity .4s'; setTimeout(()=>el.remove(),400); },2200);
+}
+function escapeHtml(s){
+  if(s===undefined||s===null) return '';
+  return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function fileToBase64(file, maxDim=640){
+  return new Promise((resolve,reject)=>{
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        let {width,height} = img;
+        if(width>maxDim || height>maxDim){
+          if(width>height){ height = Math.round(height*maxDim/width); width=maxDim; }
+          else { width = Math.round(width*maxDim/height); height=maxDim; }
+        }
+        const canvas=document.createElement('canvas');
+        canvas.width=width; canvas.height=height;
+        const ctx=canvas.getContext('2d');
+        ctx.drawImage(img,0,0,width,height);
+        resolve(canvas.toDataURL('image/jpeg',0.82));
+      };
+      img.onerror = () => resolve(reader.result); // fallback raw
+      img.src = reader.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+/* =====================================================================
+   DATA LOADING / SAVING
+   ===================================================================== */
+async function loadAllStaff(){
+  const index = await DB.get('staff-index') || [];
+  const list = [];
+  for(const id of index){
+    const s = await DB.get('staff:'+id);
+    if(s) list.push(s);
+  }
+  list.sort((a,b)=> a.name.localeCompare(b.name));
+  STATE.staffList = list;
+}
+async function saveStaff(staff){
+  await DB.set('staff:'+staff.id, staff);
+  let index = await DB.get('staff-index') || [];
+  if(!index.includes(staff.id)){ index.push(staff.id); await DB.set('staff-index', index); }
+  const i = STATE.staffList.findIndex(s=>s.id===staff.id);
+  if(i>=0) STATE.staffList[i]=staff; else STATE.staffList.push(staff);
+}
+async function deleteStaffRecord(staffId){
+  await DB.del('staff:'+staffId);
+  let index = await DB.get('staff-index') || [];
+  index = index.filter(id=>id!==staffId);
+  await DB.set('staff-index', index);
+  STATE.staffList = STATE.staffList.filter(s=>s.id!==staffId);
+}
+async function getAttendanceMonth(staffId, year, month){
+  const key = `${staffId}:${monthKey(year,month)}`;
+  if(STATE.attendanceCache[key]) return STATE.attendanceCache[key];
+  const data = await DB.get('attendance:'+key) || {};
+  STATE.attendanceCache[key] = data;
+  return data;
+}
+async function setAttendanceDay(staffId, year, month, dateStr, record){
+  const key = `${staffId}:${monthKey(year,month)}`;
+  const data = await getAttendanceMonth(staffId,year,month);
+  if(record===null) delete data[dateStr]; else data[dateStr]=record;
+  STATE.attendanceCache[key]=data;
+  await DB.set('attendance:'+key, data);
+}
+async function getAdvances(staffId){
+  if(STATE.advancesCache[staffId]) return STATE.advancesCache[staffId];
+  const data = await DB.get('advances:'+staffId) || [];
+  STATE.advancesCache[staffId]=data;
+  return data;
+}
+async function saveAdvances(staffId, list){
+  STATE.advancesCache[staffId]=list;
+  await DB.set('advances:'+staffId, list);
+}
+async function getBP(staffId, year, month){
+  const key=`${staffId}:${monthKey(year,month)}`;
+  if(STATE.bpCache[key]) return STATE.bpCache[key];
+  const data = await DB.get('bp:'+key) || {bonusCount:0,bonusAmount:0,bonusNote:'',penaltyCount:0,penaltyAmount:0,penaltyNote:''};
+  STATE.bpCache[key]=data;
+  return data;
+}
+async function saveBP(staffId, year, month, data){
+  const key=`${staffId}:${monthKey(year,month)}`;
+  STATE.bpCache[key]=data;
+  await DB.set('bp:'+key, data);
+}
+
+/* =====================================================================
+   PAYROLL ENGINE
+   ===================================================================== */
+// Determine the applicable monthly base salary for a given calendar date,
+// honoring time-bound salary tiers (staff.salaryHistory), falling back to
+// staff.baseSalary if no tier covers the date.
+function getSalaryForDate(staff, dateStr){
+  const tiers = (staff.salaryHistory||[]).filter(t=> dateStr>=t.from && (!t.to || dateStr<=t.to));
+  if(tiers.length){
+    // last-added tier covering the date wins (most specific / most recent edit)
+    return Number(tiers[tiers.length-1].amount);
+  }
+  return Number(staff.baseSalary)||0;
+}
+
+const STATUS_FACTOR = {
+  present: 1, paidleave: 1, halfday: 0.5, absent: 0, unpaidleave: 0
+};
+const STATUS_LABEL = {
+  present:'Present', absent:'Absent', halfday:'Half-Day', paidleave:'Paid Leave', unpaidleave:'Unpaid Leave'
+};
+
+// Full payroll computation for one staff member for one calendar month.
+// Returns null if staff had not yet joined during that month.
+async function computeMonthPayroll(staff, year, month){
+  const joinDate = staff.joiningDate;
+  if(!joinDate) return null;
+  const monthStart = fmtDate(new Date(year,month,1));
+  const monthEnd = fmtDate(new Date(year,month,daysInMonth(year,month)));
+  if(joinDate > monthEnd) return null; // not yet joined this month
+
+  const attendance = await getAttendanceMonth(staff.id, year, month);
+  const startDate = joinDate > monthStart ? parseDate(joinDate) : parseDate(monthStart);
+  const endDate = parseDate(monthEnd);
+
+  let earned=0, presentCount=0, absentCount=0, halfCount=0, paidLeaveCount=0, unpaidLeaveCount=0, countedDays=0;
+  const dayDetails = [];
+  for(let d=new Date(startDate); d<=endDate; d.setDate(d.getDate()+1)){
+    const dateStr = fmtDate(d);
+    const salary = getSalaryForDate(staff, dateStr);
+    const dailyRate = salary/31;
+    const rec = attendance[dateStr];
+    const status = rec ? rec.status : 'present';
+    const factor = STATUS_FACTOR[status] !== undefined ? STATUS_FACTOR[status] : 1;
+    earned += dailyRate*factor;
+    countedDays++;
+    if(status==='present') presentCount++;
+    else if(status==='absent') absentCount++;
+    else if(status==='halfday') halfCount++;
+    else if(status==='paidleave') paidLeaveCount++;
+    else if(status==='unpaidleave') unpaidLeaveCount++;
+    dayDetails.push({date:dateStr, status, note: rec? (rec.note||'') : '', dailyRate, pay: dailyRate*factor});
+  }
+
+  const advancesAll = await getAdvances(staff.id);
+  const advancesMonth = advancesAll.filter(a=> a.date>=monthStart && a.date<=monthEnd);
+  const advancesTotal = advancesMonth.reduce((s,a)=>s+Number(a.amount||0),0);
+
+  const bp = await getBP(staff.id, year, month);
+  const bonusTotal = Number(bp.bonusCount||0)*Number(bp.bonusAmount||0);
+  const penaltyTotal = Number(bp.penaltyCount||0)*Number(bp.penaltyAmount||0);
+
+  const net = earned - advancesTotal + bonusTotal - penaltyTotal;
+
+  return {
+    year, month, joinedThisMonth: joinDate>monthStart,
+    countedDays, presentCount, absentCount, halfCount, paidLeaveCount, unpaidLeaveCount,
+    earned, advancesTotal, advancesMonth, bonusTotal, penaltyTotal, bp, net, dayDetails
+  };
+}
+
+// Sum of "net due" across every month from joining date through the given target
+// year/month (inclusive) for a single staff member. Used for historical-due totals.
+async function computeHistoricalDue(staff, throughYear, throughMonth){
+  if(!staff.joiningDate) return 0;
+  const jd = parseDate(staff.joiningDate);
+  let y=jd.getFullYear(), m=jd.getMonth();
+  let total=0;
+  while(y<throughYear || (y===throughYear && m<=throughMonth)){
+    const p = await computeMonthPayroll(staff, y, m);
+    if(p) total += p.net;
+    m++; if(m>11){ m=0; y++; }
+  }
+  return total;
+}
+/* =====================================================================
+   ROUTER / TOP-LEVEL RENDER
+   ===================================================================== */
+const TABS = [
+  {id:'dashboard', label:'Dashboard'},
+  {id:'staff-list', label:'Staff'},
+];
+
+function renderNavTabs(){
+  const nav = document.getElementById('navTabs');
+  nav.innerHTML = TABS.map(t=>`<button class="nav-tab ${STATE.view===t.id||(t.id==='staff-list'&&STATE.view==='staff-detail')||(t.id==='staff-list'&&STATE.view==='staff-form')?'active':''}" data-nav="${t.id}">${t.label}</button>`).join('');
+}
+
+async function render(){
+  renderNavTabs();
+  const main = document.getElementById('mainContent');
+  if(STATE.loading){ main.innerHTML = `<div class="empty-state"><h3>Loading…</h3><p>Fetching your saved records.</p></div>`; return; }
+
+  if(STATE.reportMode){ main.innerHTML = await renderReportView(); attachReportEvents(); return; }
+
+  if(STATE.view==='dashboard') main.innerHTML = await renderDashboard();
+  else if(STATE.view==='staff-list') main.innerHTML = renderStaffList();
+  else if(STATE.view==='staff-form') main.innerHTML = renderStaffForm();
+  else if(STATE.view==='staff-detail') main.innerHTML = await renderStaffDetail();
+
+  attachViewEvents();
+}
+
+/* ---------- DASHBOARD ---------- */
+async function renderDashboard(){
+  const staff = STATE.staffList;
+  const now = new Date();
+  const y=now.getFullYear(), m=now.getMonth();
+
+  let currentMonthTotal=0, currentMonthEarned=0, currentMonthAdvances=0;
+  let historicalTotal=0;
+  let activeStaffCount=0;
+  const rows=[];
+
+  for(const s of staff){
+    const p = await computeMonthPayroll(s, y, m);
+    if(p){
+      currentMonthTotal += p.net;
+      currentMonthEarned += p.earned;
+      currentMonthAdvances += p.advancesTotal;
+      activeStaffCount++;
+    }
+    const hist = await computeHistoricalDue(s, y, m);
+    historicalTotal += hist;
+    rows.push({staff:s, monthNet: p? p.net : null, hist});
+  }
+
+  if(!staff.length){
+    return `
+    <div class="empty-state card">
+      <h3>Welcome to the payroll ledger</h3>
+      <p>No staff members yet. Add your first staff profile to begin tracking attendance and salary.</p>
+      <div style="margin-top:16px;"><button class="btn btn-brass" data-nav="add-staff">+ Add Staff Member</button></div>
+    </div>`;
+  }
+
+  return `
+  <div class="stat-grid">
+    <div class="stat-card">
+      <div class="stat-label">Due Payroll — ${MONTH_NAMES[m]} ${y}</div>
+      <div class="stat-value mono">${fmtMoney(currentMonthTotal)}</div>
+      <div class="stat-sub">${activeStaffCount} active staff this month</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Total Historical Due</div>
+      <div class="stat-value mono">${fmtMoney(historicalTotal)}</div>
+      <div class="stat-sub">Since each staff member's joining date</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Gross Earned (This Month)</div>
+      <div class="stat-value mono">${fmtMoney(currentMonthEarned)}</div>
+      <div class="stat-sub">Before advances / bonuses / penalties</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Advances Given (This Month)</div>
+      <div class="stat-value mono">${fmtMoney(currentMonthAdvances)}</div>
+      <div class="stat-sub">Deducted from monthly payout</div>
+    </div>
+  </div>
+
+  <div class="card card-pad">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+      <div>
+        <div class="section-title">Staff Payroll Summary</div>
+        <div class="section-sub">${MONTH_NAMES[m]} ${y} — click a row to open full profile</div>
+      </div>
+      <button class="btn btn-brass" data-nav="add-staff">+ Add Staff Member</button>
+    </div>
+    <table class="data-table">
+      <thead><tr><th>Name</th><th>Joined</th><th>Base Salary</th><th style="text-align:right;">This Month Net</th><th style="text-align:right;">Historical Due</th></tr></thead>
+      <tbody>
+        ${rows.map(r=>`
+          <tr style="cursor:pointer;" data-open-staff="${r.staff.id}">
+            <td><strong>${escapeHtml(r.staff.name)}</strong></td>
+            <td>${fmtDisplayDate(r.staff.joiningDate)}</td>
+            <td class="num">${fmtMoney(r.staff.baseSalary)}</td>
+            <td class="num ${r.monthNet===null?'':'txt-green'}">${r.monthNet===null?'—':fmtMoney(r.monthNet)}</td>
+            <td class="num txt-brass">${fmtMoney(r.hist)}</td>
+          </tr>`).join('')}
+      </tbody>
+    </table>
+  </div>`;
+}
+
+/* ---------- STAFF LIST ---------- */
+function renderStaffList(){
+  const staff = STATE.staffList;
+  return `
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;flex-wrap:wrap;gap:10px;">
+    <div>
+      <div class="section-title">Staff Directory</div>
+      <div class="section-sub">${staff.length} staff member${staff.length!==1?'s':''} on record</div>
+    </div>
+    <button class="btn btn-brass" data-nav="add-staff">+ Add Staff Member</button>
+  </div>
+  ${staff.length===0 ? `<div class="empty-state card"><h3>No staff yet</h3><p>Onboard your first staff member to get started.</p></div>` : `
+  <div class="staff-grid">
+    ${staff.map(s=>`
+      <div class="staff-card" data-open-staff="${s.id}">
+        <div class="staff-card-top">
+          ${s.photo? `<img src="${s.photo}" class="staff-photo">` : `<div class="staff-photo-placeholder">${escapeHtml((s.name||'?')[0].toUpperCase())}</div>`}
+          <div>
+            <div class="staff-name">${escapeHtml(s.name)}</div>
+            <div class="staff-meta">${s.gender||'—'} · Age ${calcAge(s.dob)}</div>
+          </div>
+        </div>
+        <div class="staff-meta" style="margin-top:10px;">${escapeHtml(s.contact||'No contact')}</div>
+        <span class="tag-pill">Joined ${fmtDisplayDate(s.joiningDate)}</span>
+      </div>`).join('')}
+  </div>`}`;
+}
+/* =====================================================================
+   STAFF ONBOARDING / EDIT FORM
+   ===================================================================== */
+function blankStaff(){
+  return {
+    id: uid('staff'),
+    name:'', gender:'Male', dob:'', bloodGroup:'', contact:'', address:'', joiningDate: fmtDate(new Date()),
+    photo:null, aadharImage:null,
+    bank:{accountHolder:'',accountNumber:'',ifsc:'',bankName:'',branch:''},
+    mother:{name:'',contact:'',address:'',details:''},
+    father:{name:'',contact:'',address:'',details:''},
+    spouse:{name:'',contact:'',address:'',details:'',relationship:''},
+    ref1:{name:'',contact:'',address:''},
+    ref2:{name:'',contact:'',address:''},
+    baseSalary: 15000,
+    salaryHistory: [],
+    createdAt: new Date().toISOString()
+  };
+}
+
+function renderStaffForm(){
+  const editing = STATE.editingStaffId ? STATE.staffList.find(s=>s.id===STATE.editingStaffId) : null;
+  const s = editing ? JSON.parse(JSON.stringify(editing)) : blankStaff();
+  STATE._formDraft = s; // working draft, mutated by input handlers before save
+
+  const bg = ['A+','A-','B+','B-','AB+','AB-','O+','O-'];
+
+  return `
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;">
+    <button class="btn btn-outline btn-sm" data-nav="staff-list">← Back</button>
+    <div class="section-title" style="margin:0;">${editing?'Edit Staff Profile':'New Staff Onboarding'}</div>
+  </div>
+  <form id="staffForm">
+  <div class="card card-pad" style="margin-bottom:18px;">
+    <fieldset class="group">
+      <legend>Photo &amp; Documents</legend>
+      <div style="display:flex;gap:24px;flex-wrap:wrap;">
+        <div>
+          <label class="field-label">Profile Photo</label>
+          <div class="photo-upload-box" id="photoUploadBox">
+            ${s.photo? `<img src="${s.photo}">` : `<span>Click to upload photo</span>`}
+          </div>
+          <input type="file" accept="image/*" id="photoInput" class="hidden">
+        </div>
+        <div>
+          <label class="field-label">Aadhar Card Image</label>
+          <div class="photo-upload-box" id="aadharUploadBox">
+            ${s.aadharImage? `<img src="${s.aadharImage}">` : `<span>Click to upload Aadhar</span>`}
+          </div>
+          <input type="file" accept="image/*" id="aadharInput" class="hidden">
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset class="group">
+      <legend>Basic Information</legend>
+      <div class="grid-3">
+        <div class="field"><label class="field-label">Full Name *</label><input type="text" data-f="name" value="${escapeHtml(s.name)}" required></div>
+        <div class="field"><label class="field-label">Gender</label>
+          <select data-f="gender"><option ${s.gender==='Male'?'selected':''}>Male</option><option ${s.gender==='Female'?'selected':''}>Female</option></select>
+        </div>
+        <div class="field"><label class="field-label">Date of Birth</label><input type="date" data-f="dob" value="${s.dob}"></div>
+      </div>
+      <div class="grid-3">
+        <div class="field"><label class="field-label">Blood Group</label>
+          <select data-f="bloodGroup"><option value="">Select</option>${bg.map(b=>`<option ${s.bloodGroup===b?'selected':''}>${b}</option>`).join('')}</select>
+        </div>
+        <div class="field"><label class="field-label">Contact Number</label><input type="tel" data-f="contact" value="${escapeHtml(s.contact)}"></div>
+        <div class="field"><label class="field-label">Joining Date *</label><input type="date" data-f="joiningDate" value="${s.joiningDate}" required></div>
+      </div>
+      <div class="field"><label class="field-label">Current Address</label><textarea data-f="address" rows="2">${escapeHtml(s.address)}</textarea></div>
+    </fieldset>
+
+    <fieldset class="group">
+      <legend>Payroll</legend>
+      <div class="grid-2">
+        <div class="field"><label class="field-label">Base Monthly Salary (₹) *</label><input type="number" min="0" data-f="baseSalary" value="${s.baseSalary}" required></div>
+        <div class="field"><label class="field-label">Daily Rate (auto, ÷31)</label><input type="text" value="${fmtMoney((Number(s.baseSalary)||0)/31)}" disabled></div>
+      </div>
+    </fieldset>
+
+    <fieldset class="group">
+      <legend>Banking Details (for payroll)</legend>
+      <div class="grid-2">
+        <div class="field"><label class="field-label">Account Holder Name</label><input type="text" data-f="bank.accountHolder" value="${escapeHtml(s.bank.accountHolder)}"></div>
+        <div class="field"><label class="field-label">Account Number</label><input type="text" data-f="bank.accountNumber" value="${escapeHtml(s.bank.accountNumber)}"></div>
+      </div>
+      <div class="grid-3">
+        <div class="field"><label class="field-label">IFSC Code</label><input type="text" data-f="bank.ifsc" value="${escapeHtml(s.bank.ifsc)}"></div>
+        <div class="field"><label class="field-label">Bank Name</label><input type="text" data-f="bank.bankName" value="${escapeHtml(s.bank.bankName)}"></div>
+        <div class="field"><label class="field-label">Branch</label><input type="text" data-f="bank.branch" value="${escapeHtml(s.bank.branch)}"></div>
+      </div>
+    </fieldset>
+
+    <fieldset class="group">
+      <legend>Mother's Details</legend>
+      <div class="grid-2">
+        <div class="field"><label class="field-label">Name</label><input type="text" data-f="mother.name" value="${escapeHtml(s.mother.name)}"></div>
+        <div class="field"><label class="field-label">Contact</label><input type="tel" data-f="mother.contact" value="${escapeHtml(s.mother.contact)}"></div>
+      </div>
+      <div class="field"><label class="field-label">Address</label><input type="text" data-f="mother.address" value="${escapeHtml(s.mother.address)}"></div>
+      <div class="field"><label class="field-label">Full Details / Notes</label><textarea data-f="mother.details" rows="2">${escapeHtml(s.mother.details)}</textarea></div>
+    </fieldset>
+
+    <fieldset class="group">
+      <legend>Father's Details</legend>
+      <div class="grid-2">
+        <div class="field"><label class="field-label">Name</label><input type="text" data-f="father.name" value="${escapeHtml(s.father.name)}"></div>
+        <div class="field"><label class="field-label">Contact</label><input type="tel" data-f="father.contact" value="${escapeHtml(s.father.contact)}"></div>
+      </div>
+      <div class="field"><label class="field-label">Address</label><input type="text" data-f="father.address" value="${escapeHtml(s.father.address)}"></div>
+      <div class="field"><label class="field-label">Full Details / Notes</label><textarea data-f="father.details" rows="2">${escapeHtml(s.father.details)}</textarea></div>
+    </fieldset>
+
+    <fieldset class="group">
+      <legend>Spouse's Details</legend>
+      <div class="grid-2">
+        <div class="field"><label class="field-label">Name</label><input type="text" data-f="spouse.name" value="${escapeHtml(s.spouse.name)}"></div>
+        <div class="field"><label class="field-label">Relationship</label><input type="text" placeholder="e.g. Husband / Wife" data-f="spouse.relationship" value="${escapeHtml(s.spouse.relationship)}"></div>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label class="field-label">Contact</label><input type="tel" data-f="spouse.contact" value="${escapeHtml(s.spouse.contact)}"></div>
+        <div class="field"><label class="field-label">Address</label><input type="text" data-f="spouse.address" value="${escapeHtml(s.spouse.address)}"></div>
+      </div>
+      <div class="field"><label class="field-label">Full Details / Notes</label><textarea data-f="spouse.details" rows="2">${escapeHtml(s.spouse.details)}</textarea></div>
+    </fieldset>
+
+    <fieldset class="group">
+      <legend>References <span style="text-transform:none;font-weight:400;color:var(--ink-soft);">(optional)</span></legend>
+      <div class="grid-2">
+        <div>
+          <div class="eyebrow">Reference 1</div>
+          <div class="field"><input type="text" placeholder="Name" data-f="ref1.name" value="${escapeHtml(s.ref1.name)}"></div>
+          <div class="field"><input type="tel" placeholder="Contact" data-f="ref1.contact" value="${escapeHtml(s.ref1.contact)}"></div>
+          <div class="field"><input type="text" placeholder="Address" data-f="ref1.address" value="${escapeHtml(s.ref1.address)}"></div>
+        </div>
+        <div>
+          <div class="eyebrow">Reference 2</div>
+          <div class="field"><input type="text" placeholder="Name" data-f="ref2.name" value="${escapeHtml(s.ref2.name)}"></div>
+          <div class="field"><input type="tel" placeholder="Contact" data-f="ref2.contact" value="${escapeHtml(s.ref2.contact)}"></div>
+          <div class="field"><input type="text" placeholder="Address" data-f="ref2.address" value="${escapeHtml(s.ref2.address)}"></div>
+        </div>
+      </div>
+    </fieldset>
+
+    <div style="display:flex;justify-content:flex-end;gap:10px;">
+      <button type="button" class="btn btn-outline" data-nav="staff-list">Cancel</button>
+      <button type="submit" class="btn btn-brass">${editing?'Save Changes':'Create Staff Profile'}</button>
+    </div>
+  </div>
+  </form>`;
+}
+/* =====================================================================
+   STAFF DETAIL — CALENDAR / PROFILE / SALARY / REPORTS
+   ===================================================================== */
+async function renderStaffDetail(){
+  const staff = STATE.staffList.find(s=>s.id===STATE.selectedStaffId);
+  if(!staff){ STATE.view='staff-list'; return renderStaffList(); }
+
+  const header = `
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap;">
+    <button class="btn btn-outline btn-sm" data-nav="staff-list">← Back</button>
+    ${staff.photo?`<img src="${staff.photo}" class="staff-photo">`:`<div class="staff-photo-placeholder">${escapeHtml((staff.name||'?')[0].toUpperCase())}</div>`}
+    <div style="flex:1;">
+      <div class="section-title" style="margin:0;">${escapeHtml(staff.name)}</div>
+      <div class="staff-meta">${staff.gender} · Joined ${fmtDisplayDate(staff.joiningDate)} · Base ${fmtMoney(staff.baseSalary)}/mo</div>
+    </div>
+    <button class="btn btn-outline btn-sm" data-edit-staff="${staff.id}">Edit Profile</button>
+    <button class="btn btn-danger-outline btn-sm" data-delete-staff="${staff.id}">Delete</button>
+  </div>
+  <div class="subtabs">
+    ${['calendar','salary','profile','reports'].map(t=>`<button class="subtab ${STATE.staffDetailTab===t?'active':''}" data-subtab="${t}">${t.charAt(0).toUpperCase()+t.slice(1)}</button>`).join('')}
+  </div>`;
+
+  let body='';
+  if(STATE.staffDetailTab==='calendar') body = await renderCalendarTab(staff);
+  else if(STATE.staffDetailTab==='salary') body = await renderSalaryTab(staff);
+  else if(STATE.staffDetailTab==='profile') body = renderProfileTab(staff);
+  else if(STATE.staffDetailTab==='reports') body = renderReportsTab(staff);
+
+  return header+body;
+}
+
+/* ---------- CALENDAR TAB ---------- */
+async function renderCalendarTab(staff){
+  const year=STATE.calYear, month=STATE.calMonth;
+  const joinDate = staff.joiningDate;
+  const attendance = await getAttendanceMonth(staff.id, year, month);
+  const advancesAll = await getAdvances(staff.id);
+  const monthStart = fmtDate(new Date(year,month,1));
+  const monthEnd = fmtDate(new Date(year,month,daysInMonth(year,month)));
+  const advByDate = {};
+  advancesAll.forEach(a=>{ if(a.date>=monthStart && a.date<=monthEnd){ advByDate[a.date]=(advByDate[a.date]||0)+Number(a.amount||0); } });
+
+  const nDays = daysInMonth(year,month);
+  const firstDow = new Date(year,month,1).getDay();
+  const payroll = await computeMonthPayroll(staff, year, month);
+
+  let cells='';
+  for(let i=0;i<firstDow;i++) cells+=`<div class="cal-day empty"></div>`;
+  for(let d=1; d<=nDays; d++){
+    const dateStr = fmtDate(new Date(year,month,d));
+    const notYetJoined = dateStr < joinDate;
+    if(notYetJoined){
+      cells+=`<div class="cal-day pre-join"><div class="d-num">${d}</div><div style="font-size:10px;margin-top:6px;">Not yet joined</div></div>`;
+      continue;
+    }
+    const rec = attendance[dateStr];
+    const status = rec? rec.status : 'present';
+    const adv = advByDate[dateStr];
+    cells+=`<div class="cal-day" data-day="${dateStr}">
+      <div class="d-num">${d}</div>
+      <div class="d-status status-${status}">${STATUS_LABEL[status]}</div>
+      ${rec&&rec.note? `<div class="d-note" title="${escapeHtml(rec.note)}">${escapeHtml(rec.note)}</div>`:''}
+      ${adv? `<div class="d-adv">₹${adv}</div>`:''}
+    </div>`;
+  }
+
+  const canGoPrev = true;
+  return `
+  <div class="card card-pad">
+    <div class="cal-header">
+      <div class="cal-nav">
+        <button class="btn btn-outline btn-sm" data-cal-nav="-1">‹ Prev</button>
+        <div class="cal-month-label">${MONTH_NAMES[month]} ${year}</div>
+        <button class="btn btn-outline btn-sm" data-cal-nav="1">Next ›</button>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-outline btn-sm" data-open-longleave="${staff.id}">Long Leave Range</button>
+        <button class="btn btn-outline btn-sm" data-open-advance="${staff.id}">+ Advance</button>
+      </div>
+    </div>
+    <div class="cal-grid">
+      ${DOW.map(d=>`<div class="cal-dow">${d}</div>`).join('')}
+      ${cells}
+    </div>
+    <div class="cal-legend">
+      <span><span class="sw" style="background:var(--green-light);"></span>Present</span>
+      <span><span class="sw" style="background:var(--red-light);"></span>Absent</span>
+      <span><span class="sw" style="background:var(--brass-light);"></span>Half-Day</span>
+      <span><span class="sw" style="background:var(--blue-light);"></span>Paid Leave</span>
+      <span><span class="sw" style="background:#f1e3e3;"></span>Unpaid Leave</span>
+      <span>Click a day to edit status / notes</span>
+    </div>
+  </div>
+
+  ${payroll? `
+  <div class="card card-pad" style="margin-top:18px;">
+    <div class="section-title">Payroll — ${MONTH_NAMES[month]} ${year}</div>
+    <div class="section-sub">Calculated live from attendance, advances, bonus &amp; penalty entries below</div>
+    <div class="grid-3" style="margin-bottom:6px;">
+      <div><div class="stat-label">Days Present</div><div class="stat-value" style="font-size:20px;">${payroll.presentCount}</div></div>
+      <div><div class="stat-label">Absent / Unpaid</div><div class="stat-value" style="font-size:20px;">${payroll.absentCount+payroll.unpaidLeaveCount}</div></div>
+      <div><div class="stat-label">Half-Days</div><div class="stat-value" style="font-size:20px;">${payroll.halfCount}</div></div>
+    </div>
+    <table class="data-table">
+      <tbody>
+        <tr><td>Gross Earned (attendance-based)</td><td class="num">${fmtMoney(payroll.earned)}</td></tr>
+        <tr><td>Advances Deducted (${payroll.advancesMonth.length})</td><td class="num txt-danger">− ${fmtMoney(payroll.advancesTotal)}</td></tr>
+        <tr><td>Bonus (${payroll.bp.bonusCount||0} × ${fmtMoney(payroll.bp.bonusAmount||0)})</td><td class="num txt-green">+ ${fmtMoney(payroll.bonusTotal)}</td></tr>
+        <tr><td>Penalty (${payroll.bp.penaltyCount||0} × ${fmtMoney(payroll.bp.penaltyAmount||0)})</td><td class="num txt-danger">− ${fmtMoney(payroll.penaltyTotal)}</td></tr>
+        <tr><td><strong>Net Payable</strong></td><td class="num" style="font-weight:700;font-size:15px;">${fmtMoney(payroll.net)}</td></tr>
+      </tbody>
+    </table>
+  </div>`:''}
+  `;
+}
+
+/* ---------- PROFILE TAB (read-only summary) ---------- */
+function renderProfileTab(s){
+  const row=(l,v)=>`<tr><td style="color:var(--ink-soft);width:40%;">${l}</td><td>${v||'—'}</td></tr>`;
+  return `
+  <div class="card card-pad" style="margin-bottom:16px;">
+    <div class="section-title">Basic Information</div>
+    <table class="data-table">
+      ${row('Gender', s.gender)}
+      ${row('Date of Birth', fmtDisplayDate(s.dob)+` (Age ${calcAge(s.dob)})`)}
+      ${row('Blood Group', s.bloodGroup)}
+      ${row('Contact', s.contact)}
+      ${row('Address', escapeHtml(s.address))}
+      ${row('Joining Date', fmtDisplayDate(s.joiningDate))}
+    </table>
+  </div>
+  <div class="grid-2">
+    <div class="card card-pad">
+      <div class="section-title">Banking</div>
+      <table class="data-table">
+        ${row('Account Holder', s.bank.accountHolder)}
+        ${row('Account Number', s.bank.accountNumber)}
+        ${row('IFSC', s.bank.ifsc)}
+        ${row('Bank', s.bank.bankName)}
+        ${row('Branch', s.bank.branch)}
+      </table>
+    </div>
+    <div class="card card-pad">
+      <div class="section-title">Documents</div>
+      <div style="display:flex;gap:16px;">
+        <div><div class="eyebrow">Photo</div>${s.photo?`<img src="${s.photo}" style="width:90px;height:90px;border-radius:8px;object-fit:cover;">`:'<div class="staff-meta">Not uploaded</div>'}</div>
+        <div><div class="eyebrow">Aadhar</div>${s.aadharImage?`<img src="${s.aadharImage}" style="width:130px;height:90px;border-radius:8px;object-fit:cover;">`:'<div class="staff-meta">Not uploaded</div>'}</div>
+      </div>
+    </div>
+  </div>
+  <div class="grid-2" style="margin-top:16px;">
+    <div class="card card-pad">
+      <div class="section-title">Mother's Details</div>
+      <table class="data-table">${row('Name',s.mother.name)}${row('Contact',s.mother.contact)}${row('Address',escapeHtml(s.mother.address))}${row('Details',escapeHtml(s.mother.details))}</table>
+    </div>
+    <div class="card card-pad">
+      <div class="section-title">Father's Details</div>
+      <table class="data-table">${row('Name',s.father.name)}${row('Contact',s.father.contact)}${row('Address',escapeHtml(s.father.address))}${row('Details',escapeHtml(s.father.details))}</table>
+    </div>
+  </div>
+  <div class="grid-2" style="margin-top:16px;">
+    <div class="card card-pad">
+      <div class="section-title">Spouse's Details</div>
+      <table class="data-table">${row('Name',s.spouse.name)}${row('Relationship',s.spouse.relationship)}${row('Contact',s.spouse.contact)}${row('Address',escapeHtml(s.spouse.address))}${row('Details',escapeHtml(s.spouse.details))}</table>
+    </div>
+    <div class="card card-pad">
+      <div class="section-title">References</div>
+      <table class="data-table">
+        <tr><td colspan="2"><strong>Reference 1</strong></td></tr>
+        ${row('Name',s.ref1.name)}${row('Contact',s.ref1.contact)}${row('Address',escapeHtml(s.ref1.address))}
+        <tr><td colspan="2"><strong>Reference 2</strong></td></tr>
+        ${row('Name',s.ref2.name)}${row('Contact',s.ref2.contact)}${row('Address',escapeHtml(s.ref2.address))}
+      </table>
+    </div>
+  </div>`;
+}
+/* ---------- SALARY TAB ---------- */
+async function renderSalaryTab(staff){
+  const year=STATE.calYear, month=STATE.calMonth;
+  const bp = await getBP(staff.id, year, month);
+  const advances = await getAdvances(staff.id);
+  const monthStart = fmtDate(new Date(year,month,1));
+  const monthEnd = fmtDate(new Date(year,month,daysInMonth(year,month)));
+  const advMonth = advances.filter(a=>a.date>=monthStart && a.date<=monthEnd).sort((a,b)=>b.date.localeCompare(a.date));
+  const tiers = (staff.salaryHistory||[]).slice().sort((a,b)=>b.from.localeCompare(a.from));
+
+  return `
+  <div class="grid-2" style="align-items:start;">
+    <div class="card card-pad">
+      <div class="section-title">Time-Bound Salary Tiers</div>
+      <div class="section-sub">Base salary applies unless a date falls inside a tier below. Reports recalculate automatically.</div>
+      <table class="data-table" style="margin-bottom:14px;">
+        <thead><tr><th>From</th><th>To</th><th style="text-align:right;">Amount</th><th></th></tr></thead>
+        <tbody>
+          <tr><td colspan="2"><em>Base (no end date)</em></td><td class="num">${fmtMoney(staff.baseSalary)}</td><td></td></tr>
+          ${tiers.map(t=>`<tr><td>${fmtDisplayDate(t.from)}</td><td>${t.to?fmtDisplayDate(t.to):'Ongoing'}</td><td class="num">${fmtMoney(t.amount)}</td><td><button class="btn btn-sm btn-danger-outline" data-remove-tier="${t.id}">Remove</button></td></tr>`).join('')}
+        </tbody>
+      </table>
+      <button class="btn btn-outline btn-sm" data-open-tier="${staff.id}">+ Add Salary Change (Date Range)</button>
+    </div>
+
+    <div class="card card-pad">
+      <div class="section-title">Bonus &amp; Penalty — ${MONTH_NAMES[month]} ${year}</div>
+      <div class="section-sub">Adjusts this month's final payout</div>
+      <form id="bpForm">
+        <div class="grid-2">
+          <div class="field"><label class="field-label">Bonus Count</label><input type="number" min="0" id="bpBonusCount" value="${bp.bonusCount||0}"></div>
+          <div class="field"><label class="field-label">Bonus Amount (each)</label><input type="number" min="0" id="bpBonusAmount" value="${bp.bonusAmount||0}"></div>
+        </div>
+        <div class="field"><label class="field-label">Bonus Note</label><input type="text" id="bpBonusNote" value="${escapeHtml(bp.bonusNote||'')}"></div>
+        <div class="grid-2">
+          <div class="field"><label class="field-label">Penalty Count</label><input type="number" min="0" id="bpPenaltyCount" value="${bp.penaltyCount||0}"></div>
+          <div class="field"><label class="field-label">Penalty Amount (each)</label><input type="number" min="0" id="bpPenaltyAmount" value="${bp.penaltyAmount||0}"></div>
+        </div>
+        <div class="field"><label class="field-label">Penalty Note</label><input type="text" id="bpPenaltyNote" value="${escapeHtml(bp.penaltyNote||'')}"></div>
+        <button type="submit" class="btn btn-brass btn-sm">Save Bonus / Penalty</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="card card-pad" style="margin-top:18px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <div>
+        <div class="section-title">Advances — ${MONTH_NAMES[month]} ${year}</div>
+        <div class="section-sub">Money taken by staff, auto-deducted from that month's payout</div>
+      </div>
+      <button class="btn btn-outline btn-sm" data-open-advance="${staff.id}">+ Add Advance</button>
+    </div>
+    <table class="data-table">
+      <thead><tr><th>Date</th><th>Note</th><th style="text-align:right;">Amount</th><th></th></tr></thead>
+      <tbody>
+        ${advMonth.length? advMonth.map(a=>`<tr><td>${fmtDisplayDate(a.date)}</td><td>${escapeHtml(a.note||'—')}</td><td class="num">${fmtMoney(a.amount)}</td><td><button class="btn btn-sm btn-danger-outline" data-remove-advance="${a.id}">Remove</button></td></tr>`).join('') : `<tr><td colspan="4" style="color:var(--ink-soft);">No advances recorded this month.</td></tr>`}
+      </tbody>
+    </table>
+  </div>`;
+}
+
+/* ---------- REPORTS TAB (launcher) ---------- */
+function renderReportsTab(staff){
+  const now = new Date();
+  return `
+  <div class="grid-2">
+    <div class="card card-pad">
+      <div class="section-title">Monthly Report</div>
+      <div class="section-sub">Attendance + salary breakdown for one month, printable A4</div>
+      <div class="grid-2" style="margin-bottom:14px;">
+        <div class="field"><label class="field-label">Year</label><input type="number" id="rptYear" value="${STATE.calYear}"></div>
+        <div class="field"><label class="field-label">Month</label>
+          <select id="rptMonth">${MONTH_NAMES.map((mn,i)=>`<option value="${i}" ${i===STATE.calMonth?'selected':''}>${mn}</option>`).join('')}</select>
+        </div>
+      </div>
+      <button class="btn btn-brass" data-gen-report="monthly" data-staff="${staff.id}">Generate Monthly Report</button>
+    </div>
+    <div class="card card-pad">
+      <div class="section-title">Annual Report</div>
+      <div class="section-sub">Full-year attendance &amp; salary summary, printable A4</div>
+      <div class="field" style="max-width:160px;margin-bottom:14px;"><label class="field-label">Year</label><input type="number" id="rptYearAnnual" value="${STATE.calYear}"></div>
+      <button class="btn btn-brass" data-gen-report="annual" data-staff="${staff.id}">Generate Annual Report</button>
+    </div>
+  </div>
+  <div class="section-sub" style="margin-top:14px;">Reports strictly begin from ${escapeHtml(staff.name)}'s joining date (${fmtDisplayDate(staff.joiningDate)}). Use the print/download button on the report screen to save as A4 PDF.</div>`;
+}
+
+/* ---------- PRINTABLE REPORT VIEW ---------- */
+function brandHeaderHtml(){
+  const logo = STATE.brandLogo;
+  return `
+  <div class="report-brand-header">
+    ${logo? `<img src="${logo}">` : `<div class="rb-logo-fallback">NB</div>`}
+    <div>
+      <div class="rb-name">Nareshbhai V Bhelwala</div>
+      <div class="rb-tag">Staff Attendance &amp; Payroll Record</div>
+    </div>
+  </div>`;
+}
+
+async function renderReportView(){
+  const {type, staffId, year, month} = STATE.reportMode;
+  const staff = STATE.staffList.find(s=>s.id===staffId);
+  if(!staff) return `<div class="empty-state">Staff not found.</div>`;
+
+  const toolbar = `
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;" class="no-print-hide">
+    <button class="btn btn-outline" id="closeReportBtn">← Back to Profile</button>
+    <button class="btn btn-brass" id="printReportBtn">🖨 Print / Save as A4 PDF</button>
+  </div>`;
+
+  let sheet='';
+  if(type==='monthly') sheet = await buildMonthlyReportSheet(staff, year, month);
+  else sheet = await buildAnnualReportSheet(staff, year);
+
+  return toolbar + `<div style="overflow-x:auto;">${sheet}</div>`;
+}
+
+async function buildMonthlyReportSheet(staff, year, month){
+  const payroll = await computeMonthPayroll(staff, year, month);
+  if(!payroll){
+    return `<div class="report-sheet">${brandHeaderHtml()}<div class="empty-state">Staff had not yet joined during ${MONTH_NAMES[month]} ${year}.</div></div>`;
+  }
+  const nDays = daysInMonth(year,month);
+  const firstDow = new Date(year,month,1).getDay();
+  const byDate = {}; payroll.dayDetails.forEach(d=>byDate[d.date]=d);
+
+  let cells='';
+  for(let i=0;i<firstDow;i++) cells+=`<div></div>`;
+  for(let d=1; d<=nDays; d++){
+    const dateStr = fmtDate(new Date(year,month,d));
+    const info = byDate[dateStr];
+    if(!info){ cells+=`<div class="rc-day" style="background:#f4f2ec;color:#b7b0a0;">${d}<br>N/A</div>`; continue; }
+    const abbr = {present:'P',absent:'A',halfday:'H',paidleave:'PL',unpaidleave:'UL'}[info.status];
+    cells+=`<div class="rc-day"><strong>${d}</strong><br>${abbr}${info.note?`<br><span style="font-size:7.5px;">${escapeHtml(info.note.slice(0,14))}</span>`:''}</div>`;
+  }
+
+  return `
+  <div class="report-sheet">
+    ${brandHeaderHtml()}
+    <div class="report-title">
+      <h2>Monthly Attendance &amp; Salary Report</h2>
+      <div class="sub">${MONTH_NAMES[month]} ${year}</div>
+    </div>
+    <div class="report-grid-info">
+      <div><strong>Staff Name:</strong> ${escapeHtml(staff.name)}</div>
+      <div><strong>Joining Date:</strong> ${fmtDisplayDate(staff.joiningDate)}</div>
+      <div><strong>Gender:</strong> ${staff.gender}</div>
+      <div><strong>Contact:</strong> ${escapeHtml(staff.contact||'—')}</div>
+      <div><strong>Base Salary:</strong> ${fmtMoney(staff.baseSalary)}</div>
+      <div><strong>Bank A/C:</strong> ${escapeHtml(staff.bank.accountNumber||'—')}</div>
+    </div>
+    <div class="report-cal-grid">
+      ${DOW.map(d=>`<div class="rc-dow">${d}</div>`).join('')}
+      ${cells}
+    </div>
+    <div class="report-summary">
+      <div class="box"><div class="l">Present</div><div class="v">${payroll.presentCount}</div></div>
+      <div class="box"><div class="l">Absent</div><div class="v">${payroll.absentCount}</div></div>
+      <div class="box"><div class="l">Half-Day</div><div class="v">${payroll.halfCount}</div></div>
+      <div class="box"><div class="l">Paid Leave</div><div class="v">${payroll.paidLeaveCount}</div></div>
+    </div>
+    <table class="data-table" style="font-size:11.5px;">
+      <tbody>
+        <tr><td>Gross Earned</td><td class="num">${fmtMoney(payroll.earned)}</td></tr>
+        <tr><td>Advances Deducted</td><td class="num">− ${fmtMoney(payroll.advancesTotal)}</td></tr>
+        <tr><td>Bonus</td><td class="num">+ ${fmtMoney(payroll.bonusTotal)}</td></tr>
+        <tr><td>Penalty</td><td class="num">− ${fmtMoney(payroll.penaltyTotal)}</td></tr>
+        <tr><td><strong>Net Payable</strong></td><td class="num"><strong>${fmtMoney(payroll.net)}</strong></td></tr>
+      </tbody>
+    </table>
+    <div class="report-footer">
+      <div>Generated ${new Date().toLocaleDateString('en-IN')}</div>
+      <div>Nareshbhai V Bhelwala — Confidential Payroll Record</div>
+    </div>
+  </div>`;
+}
+
+async function buildAnnualReportSheet(staff, year){
+  const rows=[];
+  let totalNet=0, totalEarned=0, totalAdv=0;
+  for(let m=0;m<12;m++){
+    const p = await computeMonthPayroll(staff, year, m);
+    rows.push({m,p});
+    if(p){ totalNet+=p.net; totalEarned+=p.earned; totalAdv+=p.advancesTotal; }
+  }
+  return `
+  <div class="report-sheet">
+    ${brandHeaderHtml()}
+    <div class="report-title">
+      <h2>Annual Attendance &amp; Salary Report</h2>
+      <div class="sub">${year} — ${escapeHtml(staff.name)}</div>
+    </div>
+    <div class="report-grid-info">
+      <div><strong>Staff Name:</strong> ${escapeHtml(staff.name)}</div>
+      <div><strong>Joining Date:</strong> ${fmtDisplayDate(staff.joiningDate)}</div>
+      <div><strong>Base Salary:</strong> ${fmtMoney(staff.baseSalary)}</div>
+      <div><strong>Contact:</strong> ${escapeHtml(staff.contact||'—')}</div>
+    </div>
+    <table class="annual-table">
+      <thead><tr><th>Month</th><th>Present</th><th>Absent</th><th>Half</th><th>Paid Lv</th><th>Unpaid Lv</th><th>Earned</th><th>Advances</th><th>Bonus</th><th>Penalty</th><th>Net</th></tr></thead>
+      <tbody>
+        ${rows.map(r=>r.p? `<tr><td>${MONTH_NAMES[r.m].slice(0,3)}</td><td>${r.p.presentCount}</td><td>${r.p.absentCount}</td><td>${r.p.halfCount}</td><td>${r.p.paidLeaveCount}</td><td>${r.p.unpaidLeaveCount}</td><td>${fmtMoney(r.p.earned)}</td><td>${fmtMoney(r.p.advancesTotal)}</td><td>${fmtMoney(r.p.bonusTotal)}</td><td>${fmtMoney(r.p.penaltyTotal)}</td><td><strong>${fmtMoney(r.p.net)}</strong></td></tr>` : `<tr><td>${MONTH_NAMES[r.m].slice(0,3)}</td><td colspan="10" style="text-align:center;color:#b7b0a0;">Not yet joined</td></tr>`).join('')}
+      </tbody>
+      <tfoot>
+        <tr style="font-weight:700;background:var(--paper);"><td colspan="6">Total</td><td>${fmtMoney(totalEarned)}</td><td>${fmtMoney(totalAdv)}</td><td colspan="2"></td><td>${fmtMoney(totalNet)}</td></tr>
+      </tfoot>
+    </table>
+    <div class="report-footer">
+      <div>Generated ${new Date().toLocaleDateString('en-IN')}</div>
+      <div>Nareshbhai V Bhelwala — Confidential Payroll Record</div>
+    </div>
+  </div>`;
+}
+/* =====================================================================
+   MODALS
+   ===================================================================== */
+function openModal(html){
+  document.getElementById('modalRoot').innerHTML = `<div class="modal-backdrop" id="modalBackdrop"><div class="modal">${html}</div></div>`;
+  document.getElementById('modalBackdrop').addEventListener('click', e=>{ if(e.target.id==='modalBackdrop') closeModal(); });
+}
+function closeModal(){ document.getElementById('modalRoot').innerHTML=''; }
+
+async function openDayModal(staffId, dateStr){
+  const staff = STATE.staffList.find(s=>s.id===staffId);
+  const attendance = await getAttendanceMonth(staffId, STATE.calYear, STATE.calMonth);
+  const rec = attendance[dateStr] || {status:'present', note:''};
+  const statuses = ['present','absent','halfday','paidleave','unpaidleave'];
+  openModal(`
+    <div class="modal-header"><h3>Edit — ${fmtDisplayDate(dateStr)}</h3><button class="modal-close" id="modalCloseBtn">×</button></div>
+    <div class="modal-body">
+      <label class="field-label">Attendance Status</label>
+      <div class="status-choice">
+        ${statuses.map(st=>`<button type="button" data-status-choice="${st}" class="${rec.status===st?'sel':''}">${STATUS_LABEL[st]}</button>`).join('')}
+      </div>
+      <label class="field-label">Note / Remark</label>
+      <textarea id="dayNoteInput" rows="3" placeholder="Optional remark for this day">${escapeHtml(rec.note||'')}</textarea>
+      <input type="hidden" id="dayStatusInput" value="${rec.status}">
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" id="modalCancelBtn">Cancel</button>
+      <button class="btn btn-brass" id="saveDayBtn">Save</button>
+    </div>`);
+  document.getElementById('modalCloseBtn').onclick = closeModal;
+  document.getElementById('modalCancelBtn').onclick = closeModal;
+  document.querySelectorAll('[data-status-choice]').forEach(btn=>{
+    btn.onclick = ()=>{
+      document.querySelectorAll('[data-status-choice]').forEach(b=>b.classList.remove('sel'));
+      btn.classList.add('sel');
+      document.getElementById('dayStatusInput').value = btn.getAttribute('data-status-choice');
+    };
+  });
+  document.getElementById('saveDayBtn').onclick = async ()=>{
+    const status = document.getElementById('dayStatusInput').value;
+    const note = document.getElementById('dayNoteInput').value.trim();
+    await setAttendanceDay(staffId, STATE.calYear, STATE.calMonth, dateStr, {status, note});
+    closeModal();
+    showToast('Attendance updated');
+    await render();
+  };
+}
+
+function openLongLeaveModal(staffId){
+  const staff = STATE.staffList.find(s=>s.id===staffId);
+  openModal(`
+    <div class="modal-header"><h3>Long Leave Range</h3><button class="modal-close" id="modalCloseBtn">×</button></div>
+    <div class="modal-body">
+      <div class="grid-2">
+        <div class="field"><label class="field-label">From Date</label><input type="date" id="llFrom" min="${staff.joiningDate}"></div>
+        <div class="field"><label class="field-label">To Date</label><input type="date" id="llTo" min="${staff.joiningDate}"></div>
+      </div>
+      <label class="field-label">Leave Type</label>
+      <select id="llType"><option value="paidleave">Paid Leave</option><option value="unpaidleave">Unpaid Leave</option></select>
+      <div class="field" style="margin-top:12px;"><label class="field-label">Note (applies to every day in range)</label><input type="text" id="llNote" placeholder="Optional"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" id="modalCancelBtn">Cancel</button>
+      <button class="btn btn-brass" id="applyLongLeaveBtn">Apply to Range</button>
+    </div>`);
+  document.getElementById('modalCloseBtn').onclick = closeModal;
+  document.getElementById('modalCancelBtn').onclick = closeModal;
+  document.getElementById('applyLongLeaveBtn').onclick = async ()=>{
+    const from = document.getElementById('llFrom').value;
+    const to = document.getElementById('llTo').value;
+    const type = document.getElementById('llType').value;
+    const note = document.getElementById('llNote').value.trim();
+    if(!from || !to || from>to){ showToast('Please choose a valid date range'); return; }
+    let d = parseDate(from);
+    const end = parseDate(to);
+    const touched = new Set();
+    while(d<=end){
+      const dateStr = fmtDate(d);
+      if(dateStr>=staff.joiningDate){
+        const y=d.getFullYear(), m=d.getMonth();
+        await setAttendanceDay(staffId, y, m, dateStr, {status:type, note});
+        touched.add(`${y}-${m}`);
+      }
+      d.setDate(d.getDate()+1);
+    }
+    closeModal();
+    showToast('Long leave range applied');
+    await render();
+  };
+}
+
+async function openAdvanceModal(staffId){
+  openModal(`
+    <div class="modal-header"><h3>Add Advance</h3><button class="modal-close" id="modalCloseBtn">×</button></div>
+    <div class="modal-body">
+      <div class="field"><label class="field-label">Date</label><input type="date" id="advDate" value="${fmtDate(new Date(STATE.calYear,STATE.calMonth,Math.min(new Date().getDate(),daysInMonth(STATE.calYear,STATE.calMonth))))}"></div>
+      <div class="field"><label class="field-label">Amount (₹)</label><input type="number" min="0" id="advAmount" placeholder="0"></div>
+      <div class="field"><label class="field-label">Note</label><input type="text" id="advNote" placeholder="Optional reason"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" id="modalCancelBtn">Cancel</button>
+      <button class="btn btn-brass" id="saveAdvanceBtn">Save Advance</button>
+    </div>`);
+  document.getElementById('modalCloseBtn').onclick = closeModal;
+  document.getElementById('modalCancelBtn').onclick = closeModal;
+  document.getElementById('saveAdvanceBtn').onclick = async ()=>{
+    const date = document.getElementById('advDate').value;
+    const amount = Number(document.getElementById('advAmount').value)||0;
+    const note = document.getElementById('advNote').value.trim();
+    if(!date || amount<=0){ showToast('Enter a valid date and amount'); return; }
+    const list = await getAdvances(staffId);
+    list.push({id:uid('adv'), date, amount, note});
+    await saveAdvances(staffId, list);
+    closeModal();
+    showToast('Advance recorded');
+    await render();
+  };
+}
+
+function openSalaryTierModal(staffId){
+  const staff = STATE.staffList.find(s=>s.id===staffId);
+  openModal(`
+    <div class="modal-header"><h3>Add Salary Change</h3><button class="modal-close" id="modalCloseBtn">×</button></div>
+    <div class="modal-body">
+      <div class="section-sub">Applies a different monthly base salary for a specific date range. Leave "To" blank for an open-ended change.</div>
+      <div class="grid-2">
+        <div class="field"><label class="field-label">From Date</label><input type="date" id="tierFrom" min="${staff.joiningDate}"></div>
+        <div class="field"><label class="field-label">To Date (optional)</label><input type="date" id="tierTo"></div>
+      </div>
+      <div class="field"><label class="field-label">New Monthly Salary (₹)</label><input type="number" min="0" id="tierAmount" value="${staff.baseSalary}"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" id="modalCancelBtn">Cancel</button>
+      <button class="btn btn-brass" id="saveTierBtn">Save Salary Change</button>
+    </div>`);
+  document.getElementById('modalCloseBtn').onclick = closeModal;
+  document.getElementById('modalCancelBtn').onclick = closeModal;
+  document.getElementById('saveTierBtn').onclick = async ()=>{
+    const from = document.getElementById('tierFrom').value;
+    const to = document.getElementById('tierTo').value || null;
+    const amount = Number(document.getElementById('tierAmount').value)||0;
+    if(!from || amount<=0){ showToast('Enter a valid date and amount'); return; }
+    staff.salaryHistory = staff.salaryHistory||[];
+    staff.salaryHistory.push({id:uid('tier'), from, to, amount});
+    await saveStaff(staff);
+    closeModal();
+    showToast('Salary change saved');
+    await render();
+  };
+}
+
+function confirmDeleteStaff(staffId){
+  const staff = STATE.staffList.find(s=>s.id===staffId);
+  openModal(`
+    <div class="modal-header"><h3>Delete ${escapeHtml(staff.name)}?</h3><button class="modal-close" id="modalCloseBtn">×</button></div>
+    <div class="modal-body">
+      <p style="font-size:13.5px;color:var(--ink-soft);">This permanently removes the staff profile. Attendance and advance history will remain in storage but be inaccessible. This cannot be undone.</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" id="modalCancelBtn">Cancel</button>
+      <button class="btn" style="background:var(--red);color:#fff;" id="confirmDeleteBtn">Delete Permanently</button>
+    </div>`);
+  document.getElementById('modalCloseBtn').onclick = closeModal;
+  document.getElementById('modalCancelBtn').onclick = closeModal;
+  document.getElementById('confirmDeleteBtn').onclick = async ()=>{
+    await deleteStaffRecord(staffId);
+    closeModal();
+    STATE.view='staff-list';
+    showToast('Staff profile deleted');
+    await render();
+  };
+}
+/* =====================================================================
+   EVENT ATTACHMENT (delegated per render pass)
+   ===================================================================== */
+function attachViewEvents(){
+  const main = document.getElementById('mainContent');
+
+  main.querySelectorAll('[data-nav]').forEach(el=>{
+    el.addEventListener('click', ()=>{
+      const target = el.getAttribute('data-nav');
+      if(target==='add-staff'){ STATE.editingStaffId=null; STATE.view='staff-form'; }
+      else { STATE.view = target; }
+      render();
+    });
+  });
+
+  main.querySelectorAll('[data-open-staff]').forEach(el=>{
+    el.addEventListener('click', ()=>{
+      STATE.selectedStaffId = el.getAttribute('data-open-staff');
+      STATE.view='staff-detail'; STATE.staffDetailTab='calendar';
+      render();
+    });
+  });
+
+  main.querySelectorAll('[data-edit-staff]').forEach(el=>{
+    el.addEventListener('click', ()=>{
+      STATE.editingStaffId = el.getAttribute('data-edit-staff');
+      STATE.view='staff-form'; render();
+    });
+  });
+  main.querySelectorAll('[data-delete-staff]').forEach(el=>{
+    el.addEventListener('click', ()=> confirmDeleteStaff(el.getAttribute('data-delete-staff')));
+  });
+
+  main.querySelectorAll('[data-subtab]').forEach(el=>{
+    el.addEventListener('click', ()=>{ STATE.staffDetailTab = el.getAttribute('data-subtab'); render(); });
+  });
+
+  main.querySelectorAll('[data-cal-nav]').forEach(el=>{
+    el.addEventListener('click', ()=>{
+      const dir = Number(el.getAttribute('data-cal-nav'));
+      STATE.calMonth += dir;
+      if(STATE.calMonth<0){ STATE.calMonth=11; STATE.calYear--; }
+      if(STATE.calMonth>11){ STATE.calMonth=0; STATE.calYear++; }
+      render();
+    });
+  });
+
+  main.querySelectorAll('[data-day]').forEach(el=>{
+    el.addEventListener('click', ()=> openDayModal(STATE.selectedStaffId, el.getAttribute('data-day')));
+  });
+  main.querySelectorAll('[data-open-longleave]').forEach(el=>{
+    el.addEventListener('click', ()=> openLongLeaveModal(el.getAttribute('data-open-longleave')));
+  });
+  main.querySelectorAll('[data-open-advance]').forEach(el=>{
+    el.addEventListener('click', ()=> openAdvanceModal(el.getAttribute('data-open-advance')));
+  });
+  main.querySelectorAll('[data-open-tier]').forEach(el=>{
+    el.addEventListener('click', ()=> openSalaryTierModal(el.getAttribute('data-open-tier')));
+  });
+  main.querySelectorAll('[data-remove-tier]').forEach(el=>{
+    el.addEventListener('click', async ()=>{
+      const staff = STATE.staffList.find(s=>s.id===STATE.selectedStaffId);
+      staff.salaryHistory = (staff.salaryHistory||[]).filter(t=>t.id!==el.getAttribute('data-remove-tier'));
+      await saveStaff(staff); showToast('Salary tier removed'); render();
+    });
+  });
+  main.querySelectorAll('[data-remove-advance]').forEach(el=>{
+    el.addEventListener('click', async ()=>{
+      const list = (await getAdvances(STATE.selectedStaffId)).filter(a=>a.id!==el.getAttribute('data-remove-advance'));
+      await saveAdvances(STATE.selectedStaffId, list);
+      showToast('Advance removed'); render();
+    });
+  });
+
+  main.querySelectorAll('[data-gen-report]').forEach(el=>{
+    el.addEventListener('click', ()=>{
+      const type = el.getAttribute('data-gen-report');
+      const staffId = el.getAttribute('data-staff');
+      if(type==='monthly'){
+        const y = Number(document.getElementById('rptYear').value)||STATE.calYear;
+        const m = Number(document.getElementById('rptMonth').value);
+        STATE.reportMode = {type:'monthly', staffId, year:y, month:m};
+      } else {
+        const y = Number(document.getElementById('rptYearAnnual').value)||STATE.calYear;
+        STATE.reportMode = {type:'annual', staffId, year:y};
+      }
+      render();
+    });
+  });
+
+  // Bonus/Penalty form
+  const bpForm = document.getElementById('bpForm');
+  if(bpForm){
+    bpForm.addEventListener('submit', async e=>{
+      e.preventDefault();
+      const data = {
+        bonusCount: Number(document.getElementById('bpBonusCount').value)||0,
+        bonusAmount: Number(document.getElementById('bpBonusAmount').value)||0,
+        bonusNote: document.getElementById('bpBonusNote').value.trim(),
+        penaltyCount: Number(document.getElementById('bpPenaltyCount').value)||0,
+        penaltyAmount: Number(document.getElementById('bpPenaltyAmount').value)||0,
+        penaltyNote: document.getElementById('bpPenaltyNote').value.trim(),
+      };
+      await saveBP(STATE.selectedStaffId, STATE.calYear, STATE.calMonth, data);
+      showToast('Bonus / penalty saved');
+      render();
+    });
+  }
+
+  // Staff onboarding form
+  const staffForm = document.getElementById('staffForm');
+  if(staffForm){
+    const photoBox = document.getElementById('photoUploadBox');
+    const photoInput = document.getElementById('photoInput');
+    const aadharBox = document.getElementById('aadharUploadBox');
+    const aadharInput = document.getElementById('aadharInput');
+    photoBox.addEventListener('click', ()=> photoInput.click());
+    aadharBox.addEventListener('click', ()=> aadharInput.click());
+    photoInput.addEventListener('change', async ()=>{
+      if(photoInput.files[0]){
+        const b64 = await fileToBase64(photoInput.files[0], 400);
+        STATE._formDraft.photo = b64;
+        photoBox.innerHTML = `<img src="${b64}">`;
+      }
+    });
+    aadharInput.addEventListener('change', async ()=>{
+      if(aadharInput.files[0]){
+        const b64 = await fileToBase64(aadharInput.files[0], 700);
+        STATE._formDraft.aadharImage = b64;
+        aadharBox.innerHTML = `<img src="${b64}">`;
+      }
+    });
+
+    staffForm.addEventListener('submit', async e=>{
+      e.preventDefault();
+      const draft = STATE._formDraft;
+      staffForm.querySelectorAll('[data-f]').forEach(inp=>{
+        const path = inp.getAttribute('data-f').split('.');
+        let val = inp.value;
+        if(inp.tagName==='SELECT' || inp.type==='text' || inp.tagName==='TEXTAREA' || inp.type==='date' || inp.type==='tel'){ /* keep string */ }
+        if(inp.type==='number') val = Number(val)||0;
+        if(path.length===1) draft[path[0]] = val;
+        else draft[path[0]][path[1]] = val;
+      });
+      if(!draft.name || !draft.joiningDate){ showToast('Name and Joining Date are required'); return; }
+      await saveStaff(draft);
+      showToast('Staff profile saved');
+      STATE.selectedStaffId = draft.id;
+      STATE.editingStaffId = null;
+      STATE.view = 'staff-detail';
+      STATE.staffDetailTab='calendar';
+      render();
+    });
+  }
+}
+
+function attachReportEvents(){
+  const closeBtn = document.getElementById('closeReportBtn');
+  const printBtn = document.getElementById('printReportBtn');
+  if(closeBtn) closeBtn.addEventListener('click', ()=>{ STATE.reportMode=null; render(); });
+  if(printBtn) printBtn.addEventListener('click', ()=> window.print());
+}
+
+/* =====================================================================
+   GLOBAL SEARCH
+   ===================================================================== */
+function setupGlobalSearch(){
+  const input = document.getElementById('globalSearch');
+  const resultsBox = document.getElementById('searchResults');
+  input.addEventListener('input', ()=>{
+    const q = input.value.trim().toLowerCase();
+    if(!q){ resultsBox.classList.add('hidden'); resultsBox.innerHTML=''; return; }
+    const matches = STATE.staffList.filter(s=> s.name.toLowerCase().includes(q));
+    if(!matches.length){ resultsBox.innerHTML = `<div class="search-result-item">No staff found</div>`; }
+    else {
+      resultsBox.innerHTML = matches.map(s=>`<div class="search-result-item" data-goto="${s.id}"><strong>${escapeHtml(s.name)}</strong><div class="sub">${s.contact||'No contact'} · Joined ${fmtDisplayDate(s.joiningDate)}</div></div>`).join('');
+    }
+    resultsBox.classList.remove('hidden');
+    resultsBox.querySelectorAll('[data-goto]').forEach(el=>{
+      el.addEventListener('click', ()=>{
+        STATE.selectedStaffId = el.getAttribute('data-goto');
+        STATE.view='staff-detail'; STATE.staffDetailTab='calendar'; STATE.reportMode=null;
+        input.value=''; resultsBox.classList.add('hidden');
+        render();
+      });
+    });
+  });
+  document.addEventListener('click', e=>{
+    if(!e.target.closest('.search-wrap')) resultsBox.classList.add('hidden');
+  });
+}
+
+/* =====================================================================
+   BRAND LOGO UPLOAD
+   ===================================================================== */
+function setupLogoUpload(){
+  const btn = document.getElementById('logoUploadBtn');
+  const input = document.getElementById('logoFileInput');
+  btn.addEventListener('click', ()=> input.click());
+  input.addEventListener('change', async ()=>{
+    if(input.files[0]){
+      const b64 = await fileToBase64(input.files[0], 300);
+      STATE.brandLogo = b64;
+      await DB.set('brand-logo', b64);
+      applyBrandLogo();
+      showToast('Brand logo updated');
+      if(STATE.reportMode) render();
+    }
+  });
+}
+/* =====================================================================
+   BACKUP EXPORT / IMPORT (guards against browser storage being wiped)
+   ===================================================================== */
+async function exportBackup(){
+  const keys = await DB.list('');
+  const dump = {};
+  for(const k of keys){ dump[k] = await DB.get(k); }
+  const blob = new Blob([JSON.stringify({exportedAt:new Date().toISOString(), data:dump},null,2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `nareshbhai-payroll-backup-${fmtDate(new Date())}.json`;
+  document.body.appendChild(a); a.click(); a.remove();
+  URL.revokeObjectURL(url);
+  showToast('Backup file downloaded');
+}
+function importBackupFile(file){
+  const reader = new FileReader();
+  reader.onload = async ()=>{
+    try{
+      const parsed = JSON.parse(reader.result);
+      const dump = parsed.data || parsed;
+      const keys = Object.keys(dump);
+      if(!keys.length){ showToast('Backup file has no data'); return; }
+      for(const k of keys){ await DB.set(k, dump[k]); }
+      STATE.attendanceCache = {}; STATE.advancesCache = {}; STATE.bpCache = {};
+      await loadAllStaff();
+      STATE.brandLogo = await DB.get('brand-logo');
+      applyBrandLogo();
+      showToast(`Restored ${keys.length} records from backup`);
+      STATE.view='dashboard'; STATE.reportMode=null;
+      render();
+    }catch(e){ console.error(e); showToast('Could not read that backup file'); }
+  };
+  reader.readAsText(file);
+}
+function setupBackupButtons(){
+  document.getElementById('exportBackupBtn').addEventListener('click', exportBackup);
+  const importBtn = document.getElementById('importBackupBtn');
+  const importInput = document.getElementById('importFileInput');
+  importBtn.addEventListener('click', ()=> importInput.click());
+  importInput.addEventListener('change', ()=>{
+    if(importInput.files[0]) importBackupFile(importInput.files[0]);
+    importInput.value='';
+  });
+}
+
+function applyBrandLogo(){
+  const img = document.getElementById('brandLogoImg');
+  const ph = document.getElementById('brandLogoPlaceholder');
+  if(STATE.brandLogo){ img.src = STATE.brandLogo; img.classList.remove('hidden'); ph.classList.add('hidden'); }
+  else { img.classList.add('hidden'); ph.classList.remove('hidden'); }
+}
+
+/* =====================================================================
+   INIT
+   ===================================================================== */
+function renderStorageBanner(){
+  const existing = document.getElementById('storageBanner');
+  if(existing) existing.remove();
+  if(DB_MODE==='artifact') return; // silent - normal, best case
+  const banner = document.createElement('div');
+  banner.id='storageBanner';
+  if(DB_MODE==='local'){
+    banner.style.cssText='background:#e6efe8;color:#2c4a35;font-size:12.5px;padding:8px 20px;text-align:center;border-bottom:1px solid #cfe0d4;';
+    banner.innerHTML = `Saving data in this browser's local storage (this device/browser only). Keep using the same browser and don't clear site data, or export backups regularly.`;
+  } else {
+    banner.style.cssText='background:#f7e6e1;color:#7a2f22;font-size:12.5px;padding:8px 20px;text-align:center;border-bottom:1px solid #eac9c0;';
+    banner.innerHTML = `⚠ No persistent storage is available in this browser (private/incognito mode or storage blocked) — data will be lost on refresh. Try a normal browser window/tab.`;
+  }
+  document.getElementById('app').prepend(banner);
+}
+
+async function init(){
+  STATE.loading = true;
+  await render();
+  await detectStorageMode();
+  renderStorageBanner();
+  try{
+    STATE.brandLogo = await DB.get('brand-logo');
+  }catch(e){}
+  applyBrandLogo();
+  await loadAllStaff();
+  STATE.loading = false;
+  setupGlobalSearch();
+  setupLogoUpload();
+  setupBackupButtons();
+  await render();
+}
+init();
+</script>
+</body>
+</html>
